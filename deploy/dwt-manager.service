@@ -1,0 +1,14 @@
+[Unit]
+After=network-online.target docker.service
+Wants=network-online.target
+[Service]
+User=root
+Group=dwt
+WorkingDirectory=/opt/dwt
+EnvironmentFile=/etc/dwt/env
+ExecStart=/usr/bin/node manager/server.mjs
+Restart=always
+RuntimeDirectory=dwt
+RuntimeDirectoryMode=0750
+[Install]
+WantedBy=multi-user.target

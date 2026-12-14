@@ -1,0 +1,15 @@
+[Unit]
+After=network-online.target docker.service
+Wants=network-online.target
+[Service]
+User=dwt
+Group=dwt
+WorkingDirectory=/opt/dwt
+EnvironmentFile=/etc/dwt/env
+ExecStartPre=+/bin/sh -c 'iptables -C OUTPUT -p tcp --syn -m owner --uid-owner dwt -d 127.0.0.0/8 -j REJECT || iptables -I OUTPUT -p tcp --syn -m owner --uid-owner dwt -d 127.0.0.0/8 -j REJECT'
+ExecStartPre=+/bin/sh -c 'iptables -C OUTPUT -p tcp --syn -m owner --uid-owner dwt -d 172.16.0.0/12 -j REJECT || iptables -I OUTPUT -p tcp --syn -m owner --uid-owner dwt -d 172.16.0.0/12 -j REJECT'
+ExecStart=/usr/bin/npx next start -H 127.0.0.1 -p 3000
+Restart=always
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

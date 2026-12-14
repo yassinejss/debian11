@@ -166,7 +166,7 @@ export default function AdminDashboard({ username }: { username: string }) {
             <div className="alert alert-blue" style={{ marginBottom: 16, fontSize: 12 }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <div>
-                <strong>Scheduler:</strong> cron-job.org → POST {typeof window !== "undefined" ? window.location.origin : "https://your-app.vercel.app"}/api/internal/supervisor · Every 10 min · Header: Authorization: Bearer &lt;SUPERVISOR_SECRET&gt;
+                <strong>Scheduler:</strong> systemd timer → POST {typeof window !== "undefined" ? window.location.origin : "https://your-app.vercel.app"}/api/internal/supervisor · Every 10 min · Header: Authorization: Bearer &lt;SUPERVISOR_SECRET&gt;
               </div>
             </div>
             <div className="card">

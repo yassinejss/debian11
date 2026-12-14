@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       publicIp: publicIp === "unavailable" ? null : publicIp,
       listeningPorts: listening,
       dns,
-      note: "Public IP shown is outbound NAT IP from Vercel Sandbox. Inbound TCP connections are not supported on Vercel Hobby — use Cloudflared or Playit for tunneling.",
+      note: "Public IP shown is outbound NAT IP from the VPS. Inbound TCP connections are not supported on Vercel Hobby — use Cloudflared or Playit for tunneling.",
     });
   } catch (err) {
     return NextResponse.json({ error: "Could not read network info", interfaces: [], publicIp: null, listeningPorts: [], dns: [] });

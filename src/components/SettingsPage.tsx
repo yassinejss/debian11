@@ -53,7 +53,7 @@ export default function SettingsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
             {[
               ["Platform", "Debian GNU/Linux 11 (Bullseye)"],
-              ["Hosting", "Vercel Sandbox (Hobby)"],
+              ["Hosting", "Docker on VPS"],
               ["Session Limit", "45 minutes (auto-recovered)"],
               ["Database", "Turso / libSQL"],
               ["Terminal", "ttyd (WebSocket)"],

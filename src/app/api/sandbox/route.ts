@@ -7,6 +7,7 @@
  * the user resumes exactly where they left off.
  */
 
+import { getTerminalTicket } from "@/lib/sandbox";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/security";
 import {
@@ -33,7 +34,9 @@ export async function POST(req: NextRequest) {
   try {
     // getUserTerminalUrl returns existing URL if sandbox is still running
     // (checks DB heartbeat — no Sandbox API call if already alive)
-    const terminalUrl = await getUserTerminalUrl(userId);
+    await getUserTerminalUrl(userId);
+    const ticket = await getTerminalTicket(userId);
+    const terminalUrl = `${process.env.TERMINAL_ORIGIN}/terminal/?ticket=${ticket}`;
     const info = await getUserSandboxInfo(userId);
 
     // Touch heartbeat so supervisor knows someone is active

@@ -10,7 +10,7 @@ import { getTursoClient } from "@/lib/turso";
 import { writeAuditLog } from "@/lib/auth";
 import { sanitizeString } from "@/lib/security";
 import * as argon2 from "argon2";
-import { invalidateUserSandboxCache } from "@/lib/sandbox";
+import { stopUserContainer, removeUserContainer } from "@/lib/sandbox";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -175,7 +175,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
 
   // If disabling, also invalidate sandbox cache
   if (body.isActive === false) {
-    invalidateUserSandboxCache(targetUserId);
+    await stopUserContainer(targetUserId);
     await db.execute({
       sql: "UPDATE sessions SET is_active = 0 WHERE user_id = ?",
       args: [targetUserId],
@@ -215,8 +215,8 @@ export async function DELETE(req: NextRequest, { params }: Params) {
 
   const username = String(existing.rows[0].username);
 
-  // Invalidate sandbox cache first
-  invalidateUserSandboxCache(targetUserId);
+  // Remove the container; volumes are kept
+  await removeUserContainer(targetUserId);
 
   // Delete user (cascades to sessions, sandboxes, processes via FK)
   await db.execute({

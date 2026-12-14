@@ -1,0 +1,3 @@
+# The Dockerfile copies nothing from the context.
+*
+!Dockerfile

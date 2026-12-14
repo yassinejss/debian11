@@ -1,18 +1,16 @@
 # =============================================================================
-# Debian 11 (Bullseye) Terminal Image for Vercel Sandbox
+# Debian 11 (Bullseye) Terminal Image for Docker
 # =============================================================================
 # Image: debian-11-terminal:latest
 # Platform: linux/amd64
 #
 # IMPORTANT:
-# Vercel Sandbox does NOT execute ENTRYPOINT or CMD.
-# All processes are started via sandbox.runCommand() after creation.
 # =============================================================================
 
 FROM debian:bullseye-slim
 
 LABEL maintainer="debian-web-terminal"
-LABEL description="Debian 11 Bullseye terminal for Vercel Sandbox"
+LABEL description="Debian 11 Bullseye terminal for Docker"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TERM=xterm-256color
@@ -159,5 +157,4 @@ RUN command -v ttyd \
 
 WORKDIR /root
 
-# Vercel Sandbox starts processes through sandbox.runCommand().
-# No ENTRYPOINT or CMD required.
+CMD ["ttyd","--port","7681","--base-path","/terminal","--writable","--client-option","titleFixed=Terminal","bash","-l"]

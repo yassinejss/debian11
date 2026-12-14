@@ -18,8 +18,6 @@ export function validateOrigin(req: NextRequest): boolean {
     const originUrl = new URL(origin);
     const originHost = originUrl.host;
     if (originHost === host) return true;
-    if (originHost.endsWith(".vercel.app")) return true;
-    if (originHost.endsWith(".vercel.run")) return true;
     return false;
   } catch {
     return false;

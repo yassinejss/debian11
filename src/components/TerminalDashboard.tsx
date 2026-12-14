@@ -106,7 +106,7 @@ export default function TerminalDashboard({ username, isAdmin }: Props) {
         setSandboxStatus(data.status?.status ?? "running");
         setLastHeartbeat(data.status?.lastHeartbeatAt);
         // Only update if URL changed (avoid unnecessary iframe reload)
-        if (newUrl && newUrl !== terminalUrl) {
+        if (newUrl && newUrl.split("?")[0] !== terminalUrl.split("?")[0]) {
           console.log("[terminal] URL changed after recovery, updating iframe");
           setTerminalUrl(newUrl);
         }

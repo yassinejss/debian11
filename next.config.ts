@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Required for argon2 and ws which use native Node.js modules
-  serverExternalPackages: ["argon2", "ws", "@libsql/client", "@vercel/sandbox"],
+  serverExternalPackages: ["argon2", "ws", "@libsql/client"],
   // Webpack config to handle native modules
   webpack: (config, { isServer }) => {
     if (!isServer) {

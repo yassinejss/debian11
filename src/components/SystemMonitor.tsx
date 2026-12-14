@@ -84,7 +84,7 @@ export default function SystemMonitor() {
           animation: sb?.status !== "running" ? "pulse 1.2s ease-in-out infinite" : "none" }} />
         Sandbox: <strong>{sb?.status ?? "unknown"}</strong>
         {sb?.lastHeartbeatAt && ` · Last heartbeat: ${new Date(sb.lastHeartbeatAt * 1000).toLocaleTimeString()}`}
-        <span style={{ marginLeft: "auto", fontSize: 11 }}>Vercel Hobby · 45 min session limit · Auto-recovered by supervisor</span>
+        <span style={{ marginLeft: "auto", fontSize: 11 }}>Docker · 45 min session limit · Auto-recovered by supervisor</span>
       </div>
 
       {!sys ? (
