@@ -1,0 +1,14 @@
+[Unit]
+Description=Maghreb SMP bot platform
+After=network-online.target
+[Service]
+User=dwt
+WorkingDirectory=/opt/dwt/maghreb
+EnvironmentFile=/etc/dwt/maghreb.env
+ExecStart=/usr/bin/node server.mjs
+Restart=always
+MemoryMax=2G
+CPUQuota=150%
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

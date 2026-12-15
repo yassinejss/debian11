@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS mh_audit (id INTEGER PRIMARY KEY, at INTEGER NOT NULL DEFAULT (unixepoch()), actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT, detail TEXT);
